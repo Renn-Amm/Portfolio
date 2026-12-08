@@ -10,7 +10,6 @@ export const profile: Profile = {
   email: "aungminmyat2212@gmail.com",
   github: "https://github.com/Renn-Amm",
   linkedin: "https://www.linkedin.com/in/aung-min-myat",
-  cv: "assets/Aung-Min-Myat-CV.pdf",
   photo: "assets/img/profile.webp",
   repo: "https://github.com/Renn-Amm/portfolio",
 
@@ -21,12 +20,13 @@ export const profile: Profile = {
   // These cycle with a typing effect under your name
   roles: ["AI Automation Developer", "AI Developer", "Full-Stack Developer"],
   heroIntro:
-    "I connect AI to the tools businesses already use, automating repetitive work with LLMs, and I build the full-stack apps around it with React, TypeScript and Python.",
+    "I build automations and AI features for business teams, and the web apps around them. Mostly React, TypeScript and Python.",
 
   /* ---------- About ---------- */
   about: [
-    "I'm an **AI & automation specialist** and **full-stack developer** based in Barcelona. I'm currently an AI & Automation Specialist intern at **bsport**, and I hold a master's in Computer Science from Harbour.Space University.",
-    "I build automations with n8n and Zapier, work with LLM APIs like OpenAI and Claude, and connect them to the tools teams already use: HubSpot, Intercom, Linear, Google Sheets, Databricks and Metabase. As a freelancer I built a pipeline that tracks viral fashion content for a luxury leather-goods brand.",
-    "Before that I built full-stack products: a Flask learning platform with Google login and an admin dashboard, and React apps built with designers and back-end developers. So I can ship the whole thing, not just the automation.",
+    "I automate the manual work in a business and build the apps around it, from simple workflows to **AI features** and **full web apps**. I'm based in Barcelona and have an MSc in Computer Science from Harbour.Space University.",
+    "Most of my projects begin with one question: what can I remove or simplify? Sometimes that's a workflow that gives a billing team back 2 to 4 hours a day. Sometimes it's a tracker that saves a brand from searching for content by hand every week, or an AI advisor that helps students pick courses and build a schedule without conflicts.",
+    "I take time to understand the real problem, then I move quickly: a small working version first, then the details, because an automation that's 95% right still leaves someone fixing it by hand. When the plan or the tools change, I learn what's needed and keep going. I've done this on my own and in teams with developers, designers and people who have never written a line of code.",
+    "My philosophy is simple: **Be curious.** Curiosity keeps me exploring new tools, ideas and technologies. I read and research a lot, and I like to stay up to date with the latest tech news.",
   ],
 };

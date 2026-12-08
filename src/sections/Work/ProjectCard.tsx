@@ -1,23 +1,23 @@
-/** Project card: greyscale thumbnail (full colour on hover), text, tags, links. */
+/** Project card: an "app window" with greyscale thumbnail (full colour on hover), text, tags, links. */
 import type { Project } from "../../types";
-import { ExternalIcon, GitHubIcon, LockIcon } from "../../components/Icons";
+import { ExternalIcon, GitHubIcon, LockIcon, PlayIcon } from "../../components/Icons";
+import { Outcome } from "./Outcome";
 import { Tags } from "../../components/Tags";
+import { Thumbnail } from "../../components/PixelThumb/PixelThumb";
+import { Window } from "../../components/Window/Window";
+import { fileName } from "../../components/Window/fileName";
 
 interface Props {
   project: Project;
-  highlight: string | null;
-  dimmed: boolean;
   onOpen: (projectId: string) => void;
 }
 
-export function ProjectCard({ project: p, highlight, dimmed, onOpen }: Props) {
-  const state = dimmed ? " is-dim" : highlight ? " is-match" : "";
-
+export function ProjectCard({ project: p, onOpen }: Props) {
   return (
-    <article className={`card${state}`}>
+    <Window title={`${fileName(p.title)}.app`} className="card">
       <button className="card__media" onClick={() => onOpen(p.id)} aria-label={`Open ${p.title} details`}>
-        <img src={p.thumb} alt="" loading="lazy" width={1200} height={750} />
-        <span className="card__hint mono">view screenshots →</span>
+        <Thumbnail src={p.thumb} art={p.art} title={p.title} tags={p.stack} />
+        <span className="card__hint mono">{p.gallery?.length ? "view screenshots →" : "view details →"}</span>
       </button>
 
       <div className="card__body">
@@ -26,7 +26,8 @@ export function ProjectCard({ project: p, highlight, dimmed, onOpen }: Props) {
           <button className="link-btn" onClick={() => onOpen(p.id)}>{p.title}</button>
         </h3>
         <p className="card__summary">{p.summary}</p>
-        <Tags stack={p.stack} highlight={highlight} />
+        <Outcome problem={p.problem} result={p.result} />
+        <Tags stack={p.stack} />
 
         <div className="card__links">
           <button className="text-link" onClick={() => onOpen(p.id)}>Details</button>
@@ -38,8 +39,11 @@ export function ProjectCard({ project: p, highlight, dimmed, onOpen }: Props) {
           {p.demo && (
             <a className="text-link" href={p.demo} target="_blank" rel="noopener"><ExternalIcon /> Live</a>
           )}
+          {p.video && (
+            <a className="text-link" href={p.video} target="_blank" rel="noopener"><PlayIcon /> Demo</a>
+          )}
         </div>
       </div>
-    </article>
+    </Window>
   );
 }

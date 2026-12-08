@@ -6,19 +6,19 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { education, experience } from "../../content";
 import type { ExperienceItem } from "../../types";
 import "./Experience.css";
- 
+
 const TABS = [
   { id: "experience", label: "Experience", items: experience },
   { id: "education", label: "Education", items: education },
 ] as const;
- 
+
 type TabId = (typeof TABS)[number]["id"];
- 
+
 export function Experience() {
   const [activeTab, setActiveTab] = useState<TabId>("experience");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = TABS.find((t) => t.id === activeTab) ?? TABS[0];
- 
+
   // ← / → move between tabs (WAI-ARIA tabs pattern)
   const onTabKeyDown = (e: KeyboardEvent, index: number) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -28,11 +28,11 @@ export function Experience() {
     setActiveTab(TABS[next].id);
     tabRefs.current[next]?.focus();
   };
- 
+
   return (
     <div className="sub" id="experience">
-      <h3 className="sub__title reveal"><span className="mono dim">//</span> Experience &amp; education</h3>
- 
+      <h3 className="sub__title reveal"><span className="mono dim">03.</span> Experience &amp; education</h3>
+
       {/* ---------- Tab bar ---------- */}
       <div className="timeline__tabs reveal" role="tablist" aria-label="Experience and education">
         {TABS.map((tab, i) => {
@@ -56,7 +56,7 @@ export function Experience() {
           );
         })}
       </div>
- 
+
       {/* ---------- Timeline ---------- */}
       <ol
         key={current.id}
@@ -72,7 +72,7 @@ export function Experience() {
     </div>
   );
 }
- 
+
 function TimelineItem({ item }: { item: ExperienceItem }) {
   return (
     <li className="timeline__item">
@@ -90,4 +90,3 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
     </li>
   );
 }
- 

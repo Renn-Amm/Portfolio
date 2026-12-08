@@ -1,6 +1,9 @@
 /* =============================================================
    DESIGN TOKENS: change the whole look from here.
    Classic monochrome: greys + white, monospace details.
+   Two themes: dark (default) and light. The theme is set on
+   <html data-theme="..."> by the script in index.html and the
+   toggle in the nav (see hooks/useTheme.ts).
    ============================================================= */
 :root {
   /* backgrounds, darkest → lightest */
@@ -19,16 +22,43 @@
   --muted: #a0a0a0;
   --dim: #6b6b6b;
 
+  /* text on the strongest colour (solid buttons, toast) + overlays */
+  --on-strong: #000000;
+  --nav-bg: rgba(10, 10, 10, .85);
+
   /* fonts */
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pixel: "Pixelify Sans", var(--mono); /* headings */
 
   /* layout */
-  --radius: 10px;
+  --radius: 6px;
+  --pixel-shadow: 4px 4px 0; /* hard, offset "8-bit" shadow */
   --nav-h: 60px;
   --max-width: 1080px;
 
   color-scheme: dark;
+}
+
+/* ---------- Light theme: same structure, inverted greys ---------- */
+:root[data-theme="light"] {
+  --bg: #fafaf8;
+  --bg-2: #f3f3f0;
+  --surface: #ffffff;
+  --surface-2: #ecece8;
+
+  --line: #e2e2dd;
+  --line-2: #cfcfc9;
+
+  --white: #111111; /* "strongest" colour: near-black in light mode */
+  --text: #1b1b19;
+  --muted: #55554f;
+  --dim: #8b8b84;
+
+  --on-strong: #ffffff;
+  --nav-bg: rgba(250, 250, 248, .85);
+
+  color-scheme: light;
 }
 
 /* Breakpoints used across the CSS files (CSS variables can't be used in @media):

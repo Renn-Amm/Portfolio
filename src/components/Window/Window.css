@@ -1,0 +1,20 @@
+/* ---------- Retro window frame ---------- */
+.window { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--radius); }
+
+/* title bar: "▪ about_me.exe            _ □ ×" */
+.window__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 34px; padding: 0 .4rem 0 .75rem; background: var(--surface); border-bottom: 1px solid var(--line-2); }
+.window__title { display: inline-flex; flex: 1; align-items: center; gap: .55rem; min-width: 0; overflow: hidden; font-size: .74rem; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+/* tiny 2x2 pixel icon */
+.window__icon { flex-shrink: 0; width: 8px; height: 8px; background:
+  linear-gradient(var(--text) 0 0) 0 0 / 4px 4px no-repeat,
+  linear-gradient(var(--dim) 0 0) 4px 0 / 4px 4px no-repeat,
+  linear-gradient(var(--dim) 0 0) 0 4px / 4px 4px no-repeat,
+  linear-gradient(var(--text) 0 0) 4px 4px / 4px 4px no-repeat; image-rendering: pixelated; }
+.window__controls { display: flex; flex-shrink: 0; align-items: center; gap: .25rem; white-space: nowrap; }
+.window__deco { padding-right: .35rem; font-size: .72rem; letter-spacing: .35em; color: var(--dim); }
+
+.window__body { flex: 1; min-height: 0; }
+
+/* status bar: "● Ready" */
+.window__status { display: flex; align-items: center; gap: .5rem; padding: .45rem .8rem; border-top: 1px solid var(--line); font-size: .7rem; color: var(--dim); }
+.window__dot { width: 6px; height: 6px; background: var(--text); }

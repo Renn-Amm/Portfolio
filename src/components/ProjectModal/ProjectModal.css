@@ -1,15 +1,16 @@
 /* ---------- Dialog ---------- */
-.modal { margin: auto; padding: 0; width: min(1040px, 100% - 2rem); max-height: calc(100svh - 2rem); background: var(--bg-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 12px; }
+.modal { margin: auto; padding: 0; width: min(1040px, 100% - 2rem); max-height: calc(100svh - 2rem); background: var(--bg-2); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--line-2); }
 .modal::backdrop { background: rgba(0, 0, 0, .8); }
 .modal[open] { animation: fadeUp .25s ease; }
 .modal__inner { display: grid; grid-template-columns: 1.4fr 1fr; position: relative; }
-.modal__close { position: absolute; top: .8rem; right: .8rem; z-index: 2; background: var(--bg-2); }
+.modal__close { border-radius: 0; }
+.modal > .window { border: 0; border-radius: 0; }
 
 /* ---------- Gallery (left) ---------- */
 .gallery { padding: 1rem; border-right: 1px solid var(--line); background: var(--bg); }
 .gallery__stage { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #000; border: 1px solid var(--line); }
 .gallery__stage img { width: 100%; height: 100%; object-fit: contain; animation: fade .25s ease; }
-.gallery__nav { position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center; background: rgba(0, 0, 0, .75); color: var(--text); border: 1px solid var(--line-2); }
+.gallery__nav { position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center; background: rgba(0, 0, 0, .75); color: #fff; border: 1px solid var(--line-2); }
 .gallery__nav:hover { border-color: var(--text); }
 .gallery__nav--prev { left: .6rem; }
 .gallery__nav--next { right: .6rem; }
@@ -21,8 +22,8 @@
 .gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Details (right) ---------- */
-.modal__body { padding: 1.8rem 1.6rem; overflow-y: auto; max-height: calc(100svh - 2rem); }
-.modal__body h3 { font-size: 1.6rem; margin-bottom: .6rem; padding-right: 2.5rem; }
+.modal__body { padding: 1.8rem 1.6rem; overflow-y: auto; max-height: calc(100svh - 6rem); }
+.modal__body h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .modal__summary { color: var(--muted); }
 .modal__body h4 { font-size: .76rem; font-weight: 500; color: var(--dim); margin: 1.5rem 0 .6rem; }
 .modal__body h4::before { content: "# "; }

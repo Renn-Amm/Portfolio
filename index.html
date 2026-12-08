@@ -3,22 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aung Min Myat — AI Automation & Full-Stack Developer</title>
-    <meta name="description" content="Aung Min Myat — AI automation and full-stack developer. I connect LLMs to real business workflows and build the web apps around them with React, TypeScript and Python." />
+    <title>Aung Min Myat | Automation & Full-Stack Developer</title>
+    <meta name="description" content="Aung Min Myat, developer in Barcelona. Automation, AI features and full-stack web apps with React, TypeScript and Python." />
     <meta name="theme-color" content="#0a0a0a" />
+    <!-- Pick the theme before the page paints: saved choice, else the system setting. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
 
     <!-- Social previews. Repo: github.com/Renn-Amm/portfolio → served at renn-amm.github.io/portfolio/ -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aung Min Myat — AI Automation & Full-Stack Developer" />
-    <meta property="og:description" content="AI automation, LLM integrations and full-stack web apps." />
+    <meta property="og:title" content="Aung Min Myat | Automation & Full-Stack Developer" />
+    <meta property="og:description" content="Automation, AI features and full-stack web apps." />
     <meta property="og:url" content="https://renn-amm.github.io/portfolio/" />
     <meta property="og:image" content="https://renn-amm.github.io/portfolio/assets/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

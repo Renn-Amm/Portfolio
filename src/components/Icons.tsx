@@ -47,6 +47,18 @@ export const CloseIcon = ({ className }: P) => (
 export const ChevronIcon = ({ dir, className }: P & { dir: "left" | "right" }) => (
   <svg {...base} className={className}><path d={dir === "left" ? "M15 18l-6-6 6-6" : "M9 6l6 6-6 6"} /></svg>
 );
+export const PlayIcon = ({ className }: P) => (
+  <svg {...base} className={className}><circle cx="12" cy="12" r="9" /><path d="m10 8.5 5 3.5-5 3.5Z" /></svg>
+);
+
+export const SunIcon = ({ className }: P) => (
+  <svg {...base} className={className}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+);
+
+export const MoonIcon = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
+);
+
 export const SearchIcon = ({ className }: P) => (
   <svg {...base} className={className}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
 );

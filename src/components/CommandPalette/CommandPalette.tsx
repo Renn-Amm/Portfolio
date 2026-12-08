@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
    ============================================================= */
 import { profile, projects, tracks } from "../../content";
 import { SearchIcon } from "../Icons";
+import { toggleTheme } from "../../hooks/useTheme";
 import "./CommandPalette.css";
 
 export interface Command {
@@ -35,12 +36,13 @@ export function CommandPalette({ open, onClose, goTo, openProject, openTab, copy
     () => [
       { id: "s-about", group: "Navigate", label: "About", hint: "section", run: () => goTo("about") },
       { id: "s-skills", group: "Navigate", label: "Skills", hint: "section", run: () => goTo("skills") },
+      { id: "s-experience", group: "Navigate", label: "Experience", hint: "section", run: () => goTo("experience") },
       { id: "s-work", group: "Navigate", label: "Work", hint: "section", run: () => goTo("work") },
       { id: "s-contact", group: "Navigate", label: "Contact", hint: "section", run: () => goTo("contact") },
       ...tracks.map((t) => ({ id: `t-${t.id}`, group: "Work areas", label: t.label, hint: "tab", run: () => openTab(t.id) })),
       ...projects.map((p) => ({ id: `p-${p.id}`, group: "Projects", label: p.title, hint: p.kicker, run: () => openProject(p.id) })),
       { id: "a-email", group: "Actions", label: "Copy email address", hint: profile.email, run: copyEmail },
-      { id: "a-cv", group: "Actions", label: "Download CV", hint: "pdf", run: () => window.open(profile.cv, "_blank") },
+      { id: "a-theme", group: "Actions", label: "Switch light / dark theme", hint: "theme", run: toggleTheme },
       { id: "a-gh", group: "Actions", label: "Open GitHub", hint: "github.com/Renn-Amm", run: () => window.open(profile.github, "_blank", "noopener") },
       { id: "a-li", group: "Actions", label: "Open LinkedIn", hint: "linkedin", run: () => window.open(profile.linkedin, "_blank", "noopener") },
     ],

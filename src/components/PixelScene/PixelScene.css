@@ -1,0 +1,7 @@
+/* The canvas is tiny (320×120); CSS scales it up without blurring. */
+.pixel-scene {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center bottom;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

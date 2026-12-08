@@ -31,6 +31,7 @@ export const skillGroups: SkillGroup[] = [
       { id: "htmlcss", label: "HTML & CSS" },
       { id: "python", label: "Python" },
       { id: "flask", label: "Flask" },
+      { id: "fastapi", label: "FastAPI" },
       { id: "postgresql", label: "PostgreSQL" },
       { id: "sql", label: "MySQL" },
     ],
@@ -43,9 +44,29 @@ export const skillGroups: SkillGroup[] = [
       { id: "gsheets", label: "Google Sheets" },
       { id: "intercom", label: "Intercom" },
       { id: "linear", label: "Linear" },
+      { id: "docker", label: "Docker" },
       { id: "github", label: "Git & GitHub" },
       { id: "android", label: "Android" },
       { id: "wordpress", label: "WordPress" },
     ],
   },
 ];
+
+/* Extra names used only in project tags (no icon tile in the Skills grid). */
+export const tagLabels: Record<string, string> = {
+  streamlit: "Streamlit",
+  php: "PHP",
+  laravel: "Laravel",
+  telegram: "Telegram Bot API",
+  express: "Express",
+  supabase: "Supabase",
+  pydantic: "Pydantic",
+  sqlalchemy: "SQLAlchemy",
+  asyncio: "asyncio",
+  httpx: "httpx",
+  shadcn: "shadcn/ui",
+  "react-query": "React Query",
+  jwt: "JWT auth",
+  pytest: "pytest",
+  "github-actions": "GitHub Actions",
+};

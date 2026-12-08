@@ -15,20 +15,14 @@ import "./Work.css";
 interface Props {
   activeTab: string;
   onTabChange: (tabId: string) => void;
-  /** skill selected in the Skills grid; matching work is highlighted */
-  activeSkill: string | null;
-  onClearSkill: () => void;
   onOpenProject: (projectId: string) => void;
 }
 
-const uses = (stack: string[], skill: string | null) => skill !== null && stack.includes(skill);
-
-export function Work({ activeTab, onTabChange, activeSkill, onClearSkill, onOpenProject }: Props) {
+export function Work({ activeTab, onTabChange, onOpenProject }: Props) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const track = tracks.find((t) => t.id === activeTab) ?? tracks[0];
   const trackProjects = track.projects.map((id) => projectById[id]).filter(Boolean);
   const isEmpty = trackProjects.length === 0 && track.cases.length === 0;
-  const filtering = activeSkill !== null;
 
   /* ---------- tabs: keyboard arrows (WAI-ARIA tabs pattern) ---------- */
   const onTabKeyDown = (e: KeyboardEvent, index: number) => {
@@ -54,7 +48,7 @@ export function Work({ activeTab, onTabChange, activeSkill, onClearSkill, onOpen
   return (
     <section className="section" id="work">
       <div className="container">
-        <SectionTitle num="02" title="Work" subtitle={workText.subtitle} />
+        <SectionTitle num="04" title="Work" subtitle={workText.subtitle} />
 
         {/* ---------- Tab bar ---------- */}
         <div className="work__tabs reveal" role="tablist" aria-label="Areas of work">
@@ -87,7 +81,7 @@ export function Work({ activeTab, onTabChange, activeSkill, onClearSkill, onOpen
           id={`panel-${track.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${track.id}`}
-          className={`work__panel${filtering ? " is-filtering" : ""}`}
+          className="work__panel"
         >
           <div className="work__intro">
             <p>{track.intro}</p>
@@ -101,31 +95,14 @@ export function Work({ activeTab, onTabChange, activeSkill, onClearSkill, onOpen
             </div>
           </div>
 
-          {filtering && (
-            <p className="work__filter mono">
-              Showing work that uses <strong>{skillLabel[activeSkill]}</strong> ·{" "}
-              <button className="link-btn" onClick={onClearSkill}>clear</button>
-            </p>
-          )}
-
-          {trackProjects.length > 0 && (
+          {/* projects + case studies share one grid, so cards fill every row with no gaps */}
+          {!isEmpty && (
             <div className="work__grid">
               {trackProjects.map((p) => (
-                <ProjectCard
-                  key={p.id}
-                  project={p}
-                  highlight={activeSkill}
-                  dimmed={filtering && !uses(p.stack, activeSkill)}
-                  onOpen={onOpenProject}
-                />
+                <ProjectCard key={p.id} project={p} onOpen={onOpenProject} />
               ))}
-            </div>
-          )}
-
-          {track.cases.length > 0 && (
-            <div className="work__grid">
               {track.cases.map((c) => (
-                <CaseCard key={c.title} item={c} highlight={activeSkill} dimmed={filtering && !uses(c.stack, activeSkill)} />
+                <CaseCard key={c.title} item={c} />
               ))}
             </div>
           )}
@@ -143,15 +120,16 @@ export function Work({ activeTab, onTabChange, activeSkill, onClearSkill, onOpen
             <div className="work__small">
               <h3 className="mono">also built</h3>
               <ul>
-                {smallProjects.map((s) => {
-                  const state = !filtering ? undefined : uses(s.stack, activeSkill) ? "is-match" : "is-dim";
-                  return (
-                    <li key={s.title} className={state}>
+                {smallProjects.map((s) => (
+                  <li key={s.title}>
+                    {s.link ? (
+                      <a href={s.link} target="_blank" rel="noopener"><strong>{s.title} ↗</strong></a>
+                    ) : (
                       <strong>{s.title}</strong>
-                      <span>{s.note}</span>
-                    </li>
-                  );
-                })}
+                    )}
+                    <span>{s.note}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           )}

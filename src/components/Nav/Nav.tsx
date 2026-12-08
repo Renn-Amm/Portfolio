@@ -3,12 +3,15 @@
    mobile menu. Edit NAV_LINKS to add/rename menu items.
    ============================================================= */
 import { useEffect, useState } from "react";
-import { SearchIcon } from "../Icons";
+import { MoonIcon, SearchIcon, SunIcon } from "../Icons";
+import { useTheme } from "../../hooks/useTheme";
 import "./Nav.css";
 
 export const NAV_LINKS = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -22,6 +25,7 @@ export function Nav({ activeId, onOpenPalette }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const { theme, toggle } = useTheme();
 
   // add a bottom border once the page is scrolled
   useEffect(() => {
@@ -62,6 +66,14 @@ export function Nav({ activeId, onOpenPalette }: Props) {
         </nav>
 
         <div className="nav__actions">
+          <button
+            className="nav__theme"
+            onClick={toggle}
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Dark theme" : "Light theme"}
+          >
+            {theme === "light" ? <MoonIcon /> : <SunIcon />}
+          </button>
           <button className="nav__kbd" onClick={onOpenPalette} aria-label="Open command menu">
             <SearchIcon />
             <span className="mono">{isMac ? "⌘K" : "Ctrl K"}</span>

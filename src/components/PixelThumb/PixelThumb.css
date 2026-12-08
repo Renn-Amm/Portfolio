@@ -1,0 +1,10 @@
+/* tiny canvas scaled up without blur; fills its 16:10 media box */
+.pixel-thumb {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition: transform .25s steps(3);
+}
+/* little zoom when the card is hovered */
+.card:hover .pixel-thumb { transform: scale(1.06); }

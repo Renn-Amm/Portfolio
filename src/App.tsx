@@ -2,12 +2,11 @@
    APP: page layout (top → bottom) and the state shared between
    sections:
    - activeTab     which Work tab is open
-   - activeSkill   skill clicked in Skills → highlights work
    - openProjectId project shown in the modal
    - paletteOpen   ⌘K command menu
    ============================================================= */
 import { useCallback, useEffect, useState } from "react";
-import { profile, projectById, trackForSkill, tracks } from "./content";
+import { profile, projectById, tracks } from "./content";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useReveal } from "./hooks/useReveal";
 
@@ -36,7 +35,6 @@ const projectIdFromUrl = () => location.hash.match(/^#project-(.+)$/)?.[1] ?? nu
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(tracks[0].id);
-  const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [openProjectId, setOpenProjectId] = useState<string | null>(projectIdFromUrl);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { message, notify } = useToast();
@@ -44,27 +42,10 @@ export default function App() {
   useReveal();
 
   /* ---------- Work tabs ---------- */
-  const changeTab = useCallback((tabId: string) => {
-    setActiveTab(tabId);
-    setActiveSkill(null);
-  }, []);
-
   const openTabAndScroll = useCallback((tabId: string) => {
-    changeTab(tabId);
+    setActiveTab(tabId);
     scrollToSection("work");
-  }, [changeTab]);
-
-  /* ---------- Skill click: highlight matching work in the right tab ---------- */
-  const toggleSkill = useCallback((skillId: string) => {
-    if (activeSkill === skillId) {
-      setActiveSkill(null);
-      return;
-    }
-    const tab = trackForSkill(skillId);
-    if (tab) setActiveTab(tab.id);
-    setActiveSkill(skillId);
-    requestAnimationFrame(() => scrollToSection("work"));
-  }, [activeSkill]);
+  }, []);
 
   /* ---------- Project modal (URL updates so it can be shared) ---------- */
   const openProject = useCallback((projectId: string) => {
@@ -109,17 +90,11 @@ export default function App() {
         <Hero />
 
         <About>
-          <Skills activeSkill={activeSkill} onSkillClick={toggleSkill} />
+          <Skills />
           <Experience />
         </About>
 
-        <Work
-          activeTab={activeTab}
-          onTabChange={changeTab}
-          activeSkill={activeSkill}
-          onClearSkill={() => setActiveSkill(null)}
-          onOpenProject={openProject}
-        />
+        <Work activeTab={activeTab} onTabChange={setActiveTab} onOpenProject={openProject} />
 
         <Contact onCopyEmail={copyEmail} notify={notify} />
       </main>

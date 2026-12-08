@@ -7,15 +7,18 @@
 .skills__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .3rem; }
 
 /* ---------- One skill tile: icon on top, name below ---------- */
-.skill { position: relative; display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: .9rem .3rem .75rem; border: 1px solid transparent; border-radius: 8px; text-align: center; color: var(--muted); transition: background .15s, color .15s, border-color .15s; }
-.skill .skill-icon { opacity: .75; transition: opacity .15s; }
+.skill {
+  display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  padding: .9rem .3rem .75rem; border: 1px solid transparent; border-radius: 8px;
+  text-align: center; color: var(--muted); cursor: default;
+  transition: background .2s, border-color .2s, color .2s, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.skill .skill-icon { opacity: .7; transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .skill__name { font-size: .76rem; line-height: 1.25; }
-.skill__count { position: absolute; top: .35rem; right: .4rem; font-size: .62rem; color: var(--dim); }
 
-/* hover / selected */
-.skill.is-clickable:hover, .skill.is-active { background: var(--surface); color: var(--text); }
-.skill.is-clickable:hover .skill-icon, .skill.is-active .skill-icon { opacity: 1; }
-.skill.is-active { border-color: var(--text); }
+/* ---------- Hover: tile lifts, icon pops and tilts ---------- */
+.skill:hover { transform: translateY(-3px); background: var(--surface); border-color: var(--line-2); color: var(--text); }
+.skill:hover .skill-icon { opacity: 1; transform: scale(1.18) rotate(-6deg); }
 
 @media (max-width: 900px) {
   .skills { grid-template-columns: 1fr; }

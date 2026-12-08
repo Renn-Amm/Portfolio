@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from "react";
 /* =============================================================
    PROJECT MODAL: opens when a project card is clicked.
+   Shown as an "app window" (title bar + status bar).
    Left: screenshot gallery (arrows, thumbnails, swipe).
    Right: summary, what I built, stack, links.
    Uses the native <dialog> for focus trapping and Esc.
    ============================================================= */
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../types";
-import { ChevronIcon, CloseIcon, ExternalIcon, GitHubIcon, LockIcon } from "../Icons";
+import { ChevronIcon, CloseIcon, ExternalIcon, GitHubIcon, LockIcon, PlayIcon } from "../Icons";
 import { Tags } from "../Tags";
+import { Thumbnail } from "../PixelThumb/PixelThumb";
+import { Window } from "../Window/Window";
+import { fileName } from "../Window/fileName";
 import "./ProjectModal.css";
 
 interface Props {
@@ -62,10 +66,16 @@ export function ProjectModal({ project, onClose }: Props) {
       }}
     >
       {project && (
+        <Window
+          title={`${fileName(project.title)}.app`}
+          status={shots.length > 1 ? `Ready · ${shots.length} screenshots · ← → to browse` : "Ready"}
+          controls={
+            <button className="icon-btn icon-btn--sm modal__close" onClick={() => ref.current?.close()} aria-label="Close">
+              <CloseIcon />
+            </button>
+          }
+        >
         <div className="modal__inner">
-          <button className="icon-btn modal__close" onClick={() => ref.current?.close()} aria-label="Close">
-            <CloseIcon />
-          </button>
 
           <div className="gallery">
             <div
@@ -78,7 +88,11 @@ export function ProjectModal({ project, onClose }: Props) {
                 touchX.current = null;
               }}
             >
-              <img key={shots[idx]?.src} src={shots[idx]?.src} alt={`${project.title}: ${shots[idx]?.caption}`} />
+              {shots.length > 0 ? (
+                <img key={shots[idx]?.src} src={shots[idx]?.src} alt={`${project.title}: ${shots[idx]?.caption}`} />
+              ) : (
+                <Thumbnail src={project.thumb} art={project.art} title={project.title} tags={project.stack} />
+              )}
               {multi && (
                 <>
                   <button className="gallery__nav gallery__nav--prev" onClick={() => go(-1)} aria-label="Previous screenshot"><ChevronIcon dir="left" /></button>
@@ -103,7 +117,7 @@ export function ProjectModal({ project, onClose }: Props) {
 
           <div className="modal__body">
             <p className="kicker mono">{project.kicker}</p>
-            <h3 id="modal-title">{project.title}</h3>
+            <h3 id="modal-title" className="pixel">{project.title}</h3>
             <p className="modal__summary">{project.summary}</p>
             <h4 className="mono">what I built</h4>
             <ul className="bullets">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
@@ -111,14 +125,16 @@ export function ProjectModal({ project, onClose }: Props) {
             <Tags stack={project.stack} />
             <div className="modal__links">
               {project.demo && <a className="btn btn--solid btn--sm" href={project.demo} target="_blank" rel="noopener"><ExternalIcon /> Live demo</a>}
+              {project.video && <a className="btn btn--ghost btn--sm" href={project.video} target="_blank" rel="noopener"><PlayIcon /> Watch demo</a>}
               {project.repo ? (
                 <a className="btn btn--ghost btn--sm" href={project.repo} target="_blank" rel="noopener"><GitHubIcon /> View code</a>
               ) : (
-                <span className="text-link is-muted"><LockIcon /> Private repo: happy to walk through it</span>
+                <span className="text-link is-muted"><LockIcon /> Private repo</span>
               )}
             </div>
           </div>
         </div>
+        </Window>
       )}
     </dialog>
   );

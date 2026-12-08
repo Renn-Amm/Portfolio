@@ -1,14 +1,10 @@
 import { skillLabel } from "../content";
 
-/** Tech tags under a card. The tag matching `highlight` is underlined. */
-export function Tags({ stack, highlight = null }: { stack: string[]; highlight?: string | null }) {
+/** Tech tags under a card, e.g. "React  TypeScript  Python". */
+export function Tags({ stack }: { stack: string[] }) {
   return (
     <ul className="tags mono">
-      {stack.map((id) => (
-        <li key={id} className={id === highlight ? "is-match" : undefined}>
-          {skillLabel[id] ?? id}
-        </li>
-      ))}
+      {stack.map((id) => <li key={id}>{skillLabel[id] ?? id}</li>)}
     </ul>
   );
 }

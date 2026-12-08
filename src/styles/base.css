@@ -31,6 +31,8 @@ svg.fill { fill: currentColor; stroke: none; }
 h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
 strong { color: var(--text); font-weight: 600; }
 .mono { font-family: var(--mono); letter-spacing: 0; }
+/* pixel font for headings; use class="pixel" or it applies to h2/h3 titles below */
+.pixel, .section-title h2, .sub__title, .card__title, .work__empty h3 { font-family: var(--pixel); font-weight: 600; letter-spacing: 0; }
 .dim { color: var(--dim); }
 
 /* ---------- Layout ---------- */
@@ -52,17 +54,20 @@ strong { color: var(--text); font-weight: 600; }
 .sub__hint { margin-bottom: 1.4rem; font-size: .88rem; color: var(--dim); }
 
 /* ---------- Buttons & links ---------- */
+/* chunky "8-bit" buttons: square corners + hard offset shadow, press down on click */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .7rem 1.25rem; border: 1px solid transparent; border-radius: 6px;
-  font-size: .93rem; font-weight: 500; text-decoration: none;
-  transition: background .15s, border-color .15s, color .15s;
+  padding: .7rem 1.25rem; border: 2px solid transparent; border-radius: 0;
+  font-family: var(--pixel); font-size: .98rem; font-weight: 500; text-decoration: none;
+  box-shadow: var(--pixel-shadow) var(--line-2);
+  transition: transform .08s steps(2), box-shadow .08s steps(2), background .15s, border-color .15s;
 }
-.btn--solid { background: var(--white); color: #000; }
-.btn--solid:hover { background: #d4d4d4; }
-.btn--ghost { border-color: var(--line-2); color: var(--text); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--line-2); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line-2); }
+.btn--solid { background: var(--white); border-color: var(--white); color: var(--on-strong); }
+.btn--ghost { border-color: var(--line-2); background: var(--bg); color: var(--text); }
 .btn--ghost:hover { border-color: var(--text); }
-.btn--sm { padding: .5rem .95rem; font-size: .86rem; }
+.btn--sm { padding: .45rem .9rem; font-size: .9rem; box-shadow: 3px 3px 0 var(--line-2); }
 
 .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 6px; color: var(--muted); transition: color .15s, border-color .15s; }
 .icon-btn:hover { color: var(--text); border-color: var(--text); }
@@ -82,11 +87,10 @@ strong { color: var(--text); font-weight: 600; }
 /* "▹" bullet list */
 .bullets { display: grid; gap: .45rem; }
 .bullets li { position: relative; padding-left: 1.2rem; font-size: .94rem; color: var(--muted); }
-.bullets li::before { content: "▹"; position: absolute; left: 0; top: 0; font-family: var(--mono); color: var(--dim); }
+.bullets li::before { content: ""; position: absolute; left: .15rem; top: .62em; width: 5px; height: 5px; background: var(--dim); } /* square pixel bullet */
 
 /* tech tags under cards: "React  TypeScript  Python" */
 .tags { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; color: var(--dim); }
-.tags li.is-match { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* skill logo drawn as a mask so it takes the text colour */
 .skill-icon {
